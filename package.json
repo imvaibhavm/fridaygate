@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "node server/index.mjs --dev",
     "build": "vite build",
@@ -11,6 +13,7 @@
     "test": "node --test"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.12",
     "framer-motion": "^12.23.26",
     "lucide-react": "^0.468.0",
     "react": "^19.2.3",

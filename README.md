@@ -23,6 +23,10 @@ npm start
 
 The production server serves the built site and both waitlist endpoints. Set `PORT` and, if needed, `HOST` for your deployment. Set `WAITLIST_DB_PATH` to a file on a persistent volume for production. Only run multiple processes against a properly coordinated storage setup.
 
-The new waitlist starts empty. Any historical signups must be transferred through a private data export and import before the DNS cutover. Keep the SQLite file and exported records outside Git, and arrange backups and spam protection on the production host.
+## Netlify deployment
+
+Netlify uses `netlify.toml` to build and publish `dist`. A Netlify Function handles both waitlist routes, storing published production signups in a private, site-wide Blobs store. Draft deploys use their own deploy-scoped store. Netlify binds Blobs automatically on hosted sites; no database credential is required. The standalone Node server still uses SQLite.
+
+The new waitlist starts empty. Export and transfer historical signups privately before switching the public domain. Keep any exports and SQLite files out of Git. Arrange backups and spam protection before relying on the form for a public campaign.
 
 Serve the independent build on a preview URL before changing the public domain. The marketing website, app, and documentation can be released independently.

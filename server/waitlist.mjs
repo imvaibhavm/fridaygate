@@ -1,8 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { chmodSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-
-const maxBodyBytes = 4_096;
+import { MAX_WAITLIST_BODY_BYTES, parseWaitlistSignup } from './waitlist-validation.mjs';
 
 export function openWaitlist(path) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
@@ -49,32 +48,13 @@ export function waitlistHandler(store) {
     const chunks = [];
     for await (const chunk of request) {
       length += chunk.length;
-      if (length <= maxBodyBytes) chunks.push(chunk);
+      if (length <= MAX_WAITLIST_BODY_BYTES) chunks.push(chunk);
     }
-    if (length > maxBodyBytes) return json(response, 413, { message: 'The submission is too large.' });
+    if (length > MAX_WAITLIST_BODY_BYTES) return json(response, 413, { message: 'The submission is too large.' });
 
-    let values;
-    try {
-      values = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-    } catch {
-      return json(response, 400, { message: 'The submission could not be read.' });
-    }
-
-    const fields = ['email', 'name', 'company', 'role'];
-    if (!values || typeof values !== 'object' || Array.isArray(values)
-        || fields.some((field) => values[field] != null && typeof values[field] !== 'string')) {
-      return json(response, 400, { message: 'Please check the form fields.' });
-    }
-    const { email, name, company, role } = Object.fromEntries(
-      fields.map((field) => [field, (values[field] ?? '').trim()]),
-    );
-    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return json(response, 400, { message: 'Please enter a valid email address.' });
-    }
-    if ([name, company, role].some((value) => value.length > 160)) {
-      return json(response, 400, { message: 'Use 160 characters or fewer for each optional field.' });
-    }
-    return json(response, 200, { count: store.add({ email: email.toLowerCase(), name, company, role }) });
+    const { signup, error } = parseWaitlistSignup(Buffer.concat(chunks).toString('utf8'));
+    if (error) return json(response, 400, { message: error });
+    return json(response, 200, { count: store.add(signup) });
   };
 }
 
