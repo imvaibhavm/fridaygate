@@ -1,16 +1,16 @@
 const chips = [
-  "Identity-aware access",
-  "PII protection",
-  "Secret detection",
-  "AI policies",
-  "Multi-model routing",
-  "Private models",
-  "Output protection",
-  "Agent controls",
-  "Human approvals",
-  "Audit logs",
-  "Cost visibility",
-  "Admin console",
+  "Auth0 SSO via OIDC",
+  "Workspace roles & user import",
+  "PII & credential masking",
+  "Response inspection & redaction",
+  "Policy-based model selection",
+  "Private-only routing",
+  "Policy-checked fallback",
+  "Workspace MCP catalog",
+  "Agent runs & approval history",
+  "24-hour, 7-day & 30-day metrics",
+  "Tenant-scoped decision logs",
+  "Token & estimated cost visibility",
 ];
 
 export default function BuiltToday() {
@@ -44,6 +44,11 @@ export default function BuiltToday() {
             </span>
           ))}
         </div>
+        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[#a1a1aa]">
+          Code-change approvals can be explored in a simulated workflow. MCP listings control availability in
+          the workspace; they don&apos;t connect external accounts on their own. Broader phone-format masking
+          and mixed-request policy checks are in testing.
+        </p>
       </div>
     </section>
   );

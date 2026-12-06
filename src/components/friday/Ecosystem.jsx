@@ -6,19 +6,19 @@ const groups = [
     icon: Fingerprint,
     title: "Identity",
     color: "#00E5FF",
-    items: ["Auth0", "Okta", "Microsoft Entra", "OIDC"],
+    items: ["Auth0 SSO", "OIDC", "Okta", "Microsoft Entra", "Keycloak"],
   },
   {
     icon: Cpu,
     title: "Models",
     color: "#00E676",
-    items: ["OpenAI", "Claude", "Gemini", "Cloudflare", "OpenRouter", "Hugging Face", "Ollama", "Private"],
+    items: ["Cloudflare Workers AI", "OpenRouter", "Gemini", "Hugging Face", "Ollama", "OpenAI", "Claude"],
   },
   {
     icon: Bot,
-    title: "Agents &amp; Tools",
+    title: "Agent & tool controls",
     color: "#FF6E6E",
-    items: ["Agent frameworks", "GitHub", "Slack", "Databases", "MCP", "Internal APIs"],
+    items: ["Agent runs", "Human approvals", "MCP catalog", "GitHub workflow demo"],
   },
 ];
 
@@ -36,8 +36,8 @@ export default function Ecosystem() {
             <span className="text-[#a1a1aa]">you already use.</span>
           </h2>
           <p className="mt-6 text-[#a1a1aa] text-base md:text-lg max-w-2xl leading-relaxed">
-            Designed to work across the modern AI ecosystem — without replacing
-            the tools you&apos;ve chosen.
+            Use Auth0 for sign-in or configure a compatible OIDC provider. Connect supported hosted or private
+            models, and decide which tool options are available in each workspace.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export default function Ecosystem() {
                   >
                     <Icon className="h-5 w-5" style={{ color: g.color }} strokeWidth={1.4} />
                   </div>
-                  <span className="font-display text-lg text-white" dangerouslySetInnerHTML={{ __html: g.title }} />
+                  <span className="font-display text-lg text-white">{g.title}</span>
                 </div>
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {g.items.map((it) => (

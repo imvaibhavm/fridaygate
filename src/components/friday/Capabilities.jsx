@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import {
   Fingerprint, EyeOff, GaugeCircle, Route, Bot, ScrollText,
-  Check, X, ShieldAlert, HandCoins, Cloud, Server, User, ArrowRight, Sparkles,
+  Check, X, ShieldAlert, HandCoins, User, ArrowRight, Sparkles,
 } from "lucide-react";
 
 export default function Capabilities() {
@@ -26,8 +26,8 @@ export default function Capabilities() {
             tag="Identity"
             tone="#00E5FF"
             title="Identity-aware AI"
-            body="Know who is using AI — and apply the right permissions."
-            hint="Identity · Roles · Attributes · Relationships"
+            body="Sign in with enterprise SSO. Apply workspace roles, attributes and relationships to decide what each person or agent can access."
+            hint="SSO · Workspace roles · Access policies"
             testid="cap-identity"
           >
             <IdentityViz />
@@ -38,8 +38,8 @@ export default function Capabilities() {
             tag="Data"
             tone="#FFB020"
             title="Sensitive data protection"
-            body="Protect PII, secrets, credentials and internal information before AI ever sees it."
-            hint="PII · Credentials · Secrets · Financial · Internal"
+            body="Mask recognized personal data and credentials before sending prompts to a model. Inspect completed replies and redact sensitive matches before release."
+            hint="Input masking · Output inspection"
             testid="cap-data"
           >
             <MaskingViz />
@@ -49,8 +49,8 @@ export default function Capabilities() {
             icon={GaugeCircle}
             tag="Policy"
             tone="#7A52FF"
-            title="Intelligent policy"
-            body="Turn company rules into AI decisions — not just allow or deny."
+            title="Policy that shapes the request"
+            body="Allow or block a request, or require safeguards such as masking, output inspection, a private model or human review."
             hint="Allow · Block · Protect · Route · Approve"
             testid="cap-policy"
           >
@@ -61,9 +61,9 @@ export default function Capabilities() {
             icon={Route}
             tag="Models"
             tone="#00E676"
-            title="Model control"
-            body="Use the right AI for the right data. Route by security, policy and cost."
-            hint="OpenAI · Claude · Gemini · Private · On-Prem"
+            title="Policy-aware model routing"
+            body="Route to configured models that meet policy. If one fails, try only an eligible fallback. Private-only requests never fall back to cloud."
+            hint="Hosted models · Ollama · Safe fallback"
             testid="cap-models"
           >
             <RoutingViz />
@@ -74,8 +74,8 @@ export default function Capabilities() {
             tag="Agents"
             tone="#FF6E6E"
             title="Agent security"
-            body="AI can propose. Friday authorizes. High-impact actions pause for human approval."
-            hint="Allow · Block · Require approval"
+            body="Control which tools a workspace can enable. Review high-impact actions, then recheck permissions before an approved action can run."
+            hint="Tool access · Human approval · Recheck"
             testid="cap-agents"
             wide
           >
@@ -87,8 +87,8 @@ export default function Capabilities() {
             tag="Audit"
             tone="#a1a1aa"
             title="Audit &amp; visibility"
-            body="Know what happened — and why. Every AI decision recorded as evidence."
-            hint="Identity · Data · Policy · Model · Cost · Decision"
+            body="Review allowed and denied requests, sensitive data findings and output redactions. Follow the decision log for the reason, model, latency and usage."
+            hint="Metrics · Decision logs · Cost visibility"
             testid="cap-audit"
             wide
           >
@@ -139,7 +139,7 @@ function Card({ icon: Icon, tag, tone, title, body, hint, testid, wide, children
 function IdentityViz() {
   const rows = [
     { role: "Intern",   query: "Show payroll",        decision: "block",   tone: "#FF6E6E" },
-    { role: "Engineer", query: "Access code repo",    decision: "allow",   tone: "#00E676" },
+    { role: "Engineer", query: "Explain a unit test", decision: "allow",   tone: "#00E676" },
     { role: "Finance",  query: "Analyse revenue",     decision: "protect", tone: "#FFB020" },
     { role: "Admin",    query: "Configure model",     decision: "allow",   tone: "#00E676" },
   ];
@@ -169,9 +169,9 @@ function IdentityViz() {
 /* ----- 2. Data masking ----- */
 function MaskingViz() {
   const items = [
-    { raw: "john@example.com",       masked: "[EMAIL]",       tone: "#FFB020" },
-    { raw: "sk_live_8392...",         masked: "[API_KEY]",     tone: "#FF6E6E" },
-    { raw: "acct #4239 8721 0011",    masked: "[ACCOUNT]",     tone: "#FFB020" },
+    { raw: "alex@example.com",       masked: "[EMAIL_1]",        tone: "#FFB020" },
+    { raw: "API key (example)",      masked: "[API_KEY_1]",      tone: "#FF6E6E" },
+    { raw: "192.0.2.42",             masked: "[IP_ADDRESS_1]",   tone: "#FFB020" },
   ];
   const [phase, setPhase] = useState("raw");
   useEffect(() => {
@@ -204,7 +204,7 @@ function MaskingViz() {
                       : { color: "#a1a1aa", borderColor: "rgba(255,255,255,0.08)", background: "rgba(0,0,0,0.3)" }
                   }
                 >
-                  {phase === "masked" ? it.masked : it.raw.length > 18 ? it.raw.slice(0, 18) + "…" : it.raw}
+                  {phase === "masked" ? it.masked : "Inspecting…"}
                 </motion.span>
               </AnimatePresence>
             </div>
@@ -264,11 +264,11 @@ function PolicyRow({ k, v }) {
 /* ----- 4. Routing ----- */
 function RoutingViz() {
   const models = [
-    { name: "OpenAI",     tone: "#00E676" },
-    { name: "Claude",     tone: "#00E676" },
+    { name: "Cloudflare Workers AI", tone: "#00E676" },
+    { name: "OpenRouter", tone: "#00E676" },
     { name: "Gemini",     tone: "#00E676" },
-    { name: "Private AI", tone: "#7A52FF" },
-    { name: "On-Prem",    tone: "#00E5FF" },
+    { name: "Ollama (private)", tone: "#7A52FF" },
+    { name: "Hugging Face", tone: "#00E5FF" },
   ];
   const [active, setActive] = useState(3);
   useEffect(() => {
@@ -329,14 +329,15 @@ function AgentViz() {
               <span className="font-display text-sm text-white">AI Agent</span>
             </div>
             <div className="mt-2 font-mono text-[11px] text-[#a1a1aa]">proposes</div>
-            <div className="mt-1 font-mono text-[12px] text-white">github.mergePR</div>
+            <div className="mt-1 font-mono text-[12px] text-white">Merge a pull request</div>
+            <div className="mt-1 font-mono text-[10px] text-[#a1a1aa]">Simulated code-change workflow</div>
           </div>
           <ArrowRight className="h-3.5 w-3.5 text-[#00E5FF] mx-auto my-2 rotate-90 lg:rotate-0" />
         </div>
         <div className="lg:col-span-8 grid grid-cols-3 gap-2">
           <Branch tone="#00E676" icon={Check} label="Allow" sub="scoped · logged" />
           <Branch tone="#FF6E6E" icon={X} label="Block" sub="out of scope" />
-          <Branch tone="#FFB020" icon={HandCoins} label="Approve" sub="human review" highlight />
+          <Branch tone="#FFB020" icon={HandCoins} label="Review" sub="approve · recheck" highlight />
         </div>
       </div>
     </div>
@@ -377,7 +378,7 @@ function AuditViz() {
       <div className="flex items-center justify-between px-4 py-2 border-b border-white/5">
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-[#00E676] pulse-dot" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#a1a1aa]">audit · live</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#a1a1aa]">audit · sample feed</span>
         </div>
         <Sparkles className="h-3 w-3 text-[#00E5FF]" />
       </div>

@@ -7,21 +7,21 @@ const envs = [
     tag: "Cloud",
     tone: "#00E5FF",
     title: "Cloud AI",
-    body: "OpenAI · Claude · Gemini · public providers",
+    body: "Cloudflare · OpenRouter · Gemini · hosted models",
   },
   {
     icon: Server,
     tag: "Private",
     tone: "#7A52FF",
     title: "Private VPC",
-    body: "Private cloud · fine-tuned models",
+    body: "Private model endpoints · configuration required",
   },
   {
     icon: Building2,
     tag: "On-Prem",
     tone: "#00E676",
     title: "On-Prem",
-    body: "Llama · Qwen · Ollama · internal models",
+    body: "Ollama · local inference",
   },
 ];
 
@@ -39,8 +39,8 @@ export default function Environments() {
             <span className="text-[#a1a1aa]">Your security policy stays the same.</span>
           </h2>
           <p className="mt-6 text-[#a1a1aa] text-base md:text-lg max-w-2xl leading-relaxed">
-            Friday applies the same identity, data and security controls
-            regardless of where your models run.
+            Apply the same rules to approved cloud and private models. When a request needs a private model,
+            Friday stops if none is eligible instead of sending the request to the cloud.
           </p>
         </div>
 

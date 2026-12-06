@@ -129,11 +129,11 @@ export default function Hero() {
 
 function HeroTopology() {
   const branches = [
-    { icon: Cloud,    label: "Cloud AI",       sub: "openai · claude · gemini", color: "var(--accent-cyan)",   y: 60 },
-    { icon: Server,   label: "Private AI",     sub: "vpc · fine-tuned",         color: "var(--accent-violet)", y: 160 },
-    { icon: Database, label: "Data",           sub: "identity-aware",           color: "var(--accent-amber)",  y: 260 },
+    { icon: Cloud,    label: "Cloud AI",       sub: "approved providers",      color: "var(--accent-cyan)",   y: 60 },
+    { icon: Server,   label: "Private AI",     sub: "private-only routing",    color: "var(--accent-violet)", y: 160 },
+    { icon: Database, label: "Data",           sub: "mask · inspect",          color: "var(--accent-amber)",  y: 260 },
     { icon: Bot,      label: "Agents",         sub: "with approvals",           color: "var(--accent-green)",  y: 360 },
-    { icon: Wrench,   label: "Tools",          sub: "github · slack · db",      color: "var(--accent-red)",    y: 460 },
+    { icon: Wrench,   label: "Tools",          sub: "workspace access",         color: "var(--accent-red)",    y: 460 },
   ];
   return (
     <div className="relative w-full">

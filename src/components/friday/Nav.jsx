@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Shield, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/friday/ThemeToggle";
+import Brand from "@/components/friday/Brand";
 
 const links = [
   { label: "Problem", href: "#problem" },
@@ -29,15 +30,9 @@ export default function Nav() {
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10 h-16 flex items-center justify-between">
-        <a href="#top" data-testid="nav-logo" className="flex items-center gap-2.5 group">
-          <span className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#00E5FF]/25 to-[#7A52FF]/25 border border-white/10">
-            <Shield className="h-5 w-5 text-[#00E5FF]" strokeWidth={1.8} />
-            <span className="absolute inset-0 rounded-lg ring-1 ring-[#00E5FF]/40 opacity-0 group-hover:opacity-100 transition-opacity" />
-          </span>
-          <span className="font-display text-2xl font-medium tracking-tight text-white">Friday</span>
-        </a>
+        <a href="#top" data-testid="nav-logo" className="flex items-center gap-2.5 shrink-0"><Brand /></a>
 
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden md:flex items-center gap-4 lg:gap-7">
           {links.map((l) => (
             <a
               key={l.href}

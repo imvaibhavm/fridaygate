@@ -1,4 +1,4 @@
-import { Shield } from "lucide-react";
+import Brand from "@/components/friday/Brand";
 
 export default function Footer() {
   return (
@@ -6,14 +6,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6 md:px-10 py-14">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#00E5FF]/20 to-[#7A52FF]/20 border border-white/10">
-                <Shield className="h-4 w-4 text-[#00E5FF]" />
-              </span>
-              <span className="font-display text-lg font-medium tracking-tight text-white">
-                Friday
-              </span>
-            </div>
+            <div className="flex items-center gap-2"><Brand compact /></div>
             <p className="mt-4 text-sm text-[#a1a1aa] max-w-sm leading-relaxed">
               Friday controls what AI can see and what AI can do — across
               cloud, private and on-prem environments.

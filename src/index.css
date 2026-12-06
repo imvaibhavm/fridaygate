@@ -115,6 +115,11 @@ body {
 .font-body { font-family: "Plus Jakarta Sans", sans-serif; }
 .font-mono { font-family: "JetBrains Mono", monospace; }
 
+.fridaygate-mark { flex: none; }
+.fridaygate-mark-light, html.light .fridaygate-mark-dark { display: none; }
+html.light .fridaygate-mark-light { display: block; }
+html.light .fridaygate-wordmark-accent { color: #174538; }
+
 /* Shadcn variables (dark) — kept for compatibility */
 @layer base {
     :root {
