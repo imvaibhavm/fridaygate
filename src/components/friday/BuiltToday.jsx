@@ -1,0 +1,50 @@
+const chips = [
+  "Identity-aware access",
+  "PII protection",
+  "Secret detection",
+  "AI policies",
+  "Multi-model routing",
+  "Private models",
+  "Output protection",
+  "Agent controls",
+  "Human approvals",
+  "Audit logs",
+  "Cost visibility",
+  "Admin console",
+];
+
+export default function BuiltToday() {
+  return (
+    <section id="built" data-testid="built" className="relative py-20 md:py-24 border-t border-white/5">
+      <div className="mx-auto max-w-7xl px-6 md:px-10">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#00E676]">
+              Built today
+            </span>
+            <h2 className="font-display mt-3 text-3xl md:text-4xl lg:text-5xl font-light tracking-tighter text-white">
+              Working software.{" "}
+              <span className="text-[#a1a1aa]">Not slideware.</span>
+            </h2>
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#a1a1aa]">
+            v0.1 · private preview
+          </span>
+        </div>
+
+        <div className="mt-8 flex flex-wrap gap-2">
+          {chips.map((c, i) => (
+            <span
+              key={c}
+              data-testid={`built-chip-${i}`}
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/85 hover:border-[#00E676]/30 hover:text-white transition-colors"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00E676]" />
+              {c}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
