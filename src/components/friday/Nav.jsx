@@ -9,6 +9,7 @@ const links = [
   { label: "Environments", href: "#environments" },
   { label: "Dashboard", href: "#dashboard" },
   { label: "Use cases", href: "#use-cases" },
+  { label: "Docs", href: "/docs" },
 ];
 
 export default function Nav() {
@@ -32,7 +33,7 @@ export default function Nav() {
       <div className="mx-auto max-w-7xl px-6 md:px-10 h-16 flex items-center justify-between">
         <a href="#top" data-testid="nav-logo" className="flex items-center gap-2.5 shrink-0"><Brand /></a>
 
-        <nav className="hidden md:flex items-center gap-4 lg:gap-7">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-7" aria-label="Main navigation">
           {links.map((l) => (
             <a
               key={l.href}
@@ -45,7 +46,7 @@ export default function Nav() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <ThemeToggle />
           <a
             href="#waitlist"
@@ -56,13 +57,14 @@ export default function Nav() {
           </a>
         </div>
 
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           <ThemeToggle compact />
           <button
             onClick={() => setOpen((v) => !v)}
             data-testid="nav-mobile-toggle"
             className="text-white p-2"
             aria-label="Toggle navigation"
+            aria-expanded={open}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -70,7 +72,7 @@ export default function Nav() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-white/5 bg-[#030305]/95 backdrop-blur-xl">
+        <div className="lg:hidden border-t border-white/5 bg-[#030305]/95 backdrop-blur-xl">
           <div className="px-6 py-4 flex flex-col gap-4">
             {links.map((l) => (
               <a

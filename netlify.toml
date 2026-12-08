@@ -7,3 +7,8 @@
 
 [functions]
   directory = "netlify/functions"
+
+[[redirects]]
+  from = "/docs"
+  to = "https://fridaygate.mintlify.site/"
+  status = 302

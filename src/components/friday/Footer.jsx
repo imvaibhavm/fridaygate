@@ -21,6 +21,7 @@ export default function Footer() {
               { label: "Environments", href: "#environments" },
               { label: "Ecosystem", href: "#ecosystem" },
               { label: "Dashboard", href: "#dashboard" },
+              { label: "Documentation", href: "/docs" },
             ]}
           />
           <FooterCol
