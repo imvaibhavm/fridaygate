@@ -1,5 +1,6 @@
 import Brand from "@/components/friday/Brand";
 import { docsUrl, guides } from "@/site-pages.mjs";
+import { contactHref } from "@/contact.mjs";
 
 export default function Footer({ isHome }) {
   return (
@@ -33,7 +34,7 @@ export default function Footer({ isHome }) {
               { label: "Use cases", href: "#use-cases" },
               { label: "Built today", href: "#built" },
               { label: "Waitlist", href: "#waitlist" },
-              { label: "Talk to us", href: "mailto:mishra.vaibhav6@gmail.com" },
+              { label: "Talk to us", href: contactHref },
             ]}
           />
           <FooterCol

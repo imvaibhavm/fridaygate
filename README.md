@@ -41,6 +41,11 @@ returns the generated XML before submitting that URL in Search Console for
 
 Netlify uses `netlify.toml` to build and publish `dist`. A Netlify Function handles both waitlist routes, storing published production signups in a private, site-wide Blobs store. Draft deploys use their own deploy-scoped store. Netlify binds Blobs automatically on hosted sites; no database credential is required. The standalone Node server still uses SQLite.
 
+After a successful signup, the browser tries to open a prefilled email draft
+to the contact address configured in `src/contact.mjs`. The confirmation page
+also provides an explicit link to open the draft. The visitor must send the
+draft; the website does not send mail or track delivery.
+
 The new waitlist starts empty. Export and transfer historical signups privately before switching the public domain. Keep any exports and SQLite files out of Git. Arrange backups and spam protection before relying on the form for a public campaign.
 
 Serve the independent build on a preview URL before changing the public domain. The marketing website, app, and documentation can be released independently.

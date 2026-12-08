@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Loader2, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Loader2, CheckCircle2, Mail } from "lucide-react";
 import { toast } from "sonner";
+import { contactEmail, waitlistDraftHref } from "@/contact.mjs";
 
 export default function Waitlist() {
   const [form, setForm] = useState({ email: "", name: "", company: "", role: "" });
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
+  const [draftHref, setDraftHref] = useState("");
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -25,6 +26,7 @@ export default function Waitlist() {
       return;
     }
     setLoading(true);
+    let href;
     try {
       const response = await fetch("/api/waitlist", {
         method: "POST",
@@ -33,13 +35,19 @@ export default function Waitlist() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.message);
-      setDone(true);
+      href = waitlistDraftHref(form);
+      setDraftHref(href);
       setCount(result.count);
-      toast.success("You're on the list. We'll be in touch.");
+      toast.success("You're on the waitlist.");
     } catch (err) {
       toast.error(err.message || "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
+    }
+    if (href) {
+      // Some browsers block external-app navigation after an asynchronous request.
+      // The success state always offers the same link as a direct user action.
+      try { window.location.assign(href); } catch { /* The signup is already saved. */ }
     }
   };
 
@@ -94,7 +102,7 @@ export default function Waitlist() {
           Govern what AI can see · Control what AI can do · Prove what happened
         </p>
 
-        {done ? (
+        {draftHref ? (
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -103,15 +111,25 @@ export default function Waitlist() {
             className="mt-10 mx-auto max-w-md rounded-2xl border border-[#00E676]/30 bg-[#00E676]/[0.06] p-8"
           >
             <CheckCircle2 className="h-10 w-10 mx-auto text-[#00E676]" strokeWidth={1.4} />
-            <div className="font-display mt-4 text-2xl text-white">You&apos;re in.</div>
-            <p className="mt-2 text-sm text-[#a1a1aa]">
-              We&apos;ll reach out with early access details soon.
+            <div className="font-display mt-4 text-2xl text-white" role="status">You&apos;re on the waitlist.</div>
+            <p className="mt-2 text-sm leading-relaxed text-[#a1a1aa]">
+              To email your details to FridayGate, press <strong>Send</strong> in your mail app.
+              If a draft didn&apos;t open, use the link below.
             </p>
+            <a
+              href={draftHref}
+              data-testid="waitlist-email-draft"
+              className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-medium text-[#00E5FF] hover:border-[#00E5FF]/40"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" /> Open email draft
+            </a>
+            <p className="mt-3 break-words text-xs text-[#a1a1aa]">Recipient: {contactEmail}</p>
           </motion.div>
         ) : (
           <form
             method="post"
             onSubmit={submit}
+            aria-describedby="waitlist-email-note"
             data-testid="waitlist-form"
             className="mt-10 mx-auto max-w-2xl rounded-2xl border border-white/10 bg-[#0a0a0e]/70 backdrop-blur-xl p-6 md:p-8 text-left"
           >
@@ -120,6 +138,7 @@ export default function Waitlist() {
                 label="Work email"
                 required
                 type="email"
+                maxLength={254}
                 placeholder="you@company.com"
                 value={form.email}
                 onChange={onChange("email")}
@@ -128,6 +147,7 @@ export default function Waitlist() {
               <Field
                 label="Name"
                 type="text"
+                maxLength={160}
                 placeholder="Your name"
                 value={form.name}
                 onChange={onChange("name")}
@@ -136,6 +156,7 @@ export default function Waitlist() {
               <Field
                 label="Company"
                 type="text"
+                maxLength={160}
                 placeholder="Acme Corp"
                 value={form.company}
                 onChange={onChange("company")}
@@ -144,12 +165,17 @@ export default function Waitlist() {
               <Field
                 label="Role"
                 type="text"
+                maxLength={160}
                 placeholder="Head of Security"
                 value={form.role}
                 onChange={onChange("role")}
                 testId="waitlist-role"
               />
             </div>
+            <p id="waitlist-email-note" className="mt-4 text-xs leading-relaxed text-[#a1a1aa]">
+              Joining saves your signup and opens an email draft with these details.
+              Nothing is emailed until you press Send.
+            </p>
 
             <div className="mt-6 flex flex-col md:flex-row items-center justify-between gap-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#a1a1aa]">
