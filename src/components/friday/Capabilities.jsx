@@ -103,8 +103,8 @@ export default function Capabilities() {
 function Card({ icon: Icon, tag, tone, title, body, hint, testid, wide, children }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 14 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5 }}
       data-testid={testid}

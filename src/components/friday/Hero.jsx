@@ -29,8 +29,8 @@ export default function Hero() {
 
       <div className="relative mx-auto max-w-7xl px-6 md:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.6 }}
           className="flex justify-center"
         >
@@ -47,8 +47,8 @@ export default function Hero() {
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 16 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.7, delay: 0.05 }}
           data-testid="hero-headline"
           className="font-display mt-8 text-center text-5xl md:text-7xl lg:text-[92px] leading-[1.02] tracking-tighter font-light text-white"
@@ -68,8 +68,8 @@ export default function Hero() {
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
           data-testid="hero-subheadline"
           className="mx-auto mt-6 max-w-3xl text-center text-base md:text-lg text-[#a1a1aa] leading-relaxed"
@@ -79,18 +79,15 @@ export default function Hero() {
           AI agents are allowed to perform.
         </motion.p>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
+        <p
           className="mt-3 text-center font-mono text-[11px] md:text-xs text-[#00E5FF]/80 uppercase tracking-[0.22em]"
         >
           Across cloud · private · on-prem AI
-        </motion.p>
+        </p>
 
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3"
         >
@@ -112,8 +109,8 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
           className="mt-20 md:mt-24 relative"
         >
@@ -219,7 +216,7 @@ function EventFeed() {
         </span>
         <span className="text-white/20">/</span>
         <div className="relative flex-1 h-5 overflow-hidden">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 8 }}

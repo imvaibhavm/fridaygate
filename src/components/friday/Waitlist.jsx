@@ -65,8 +65,8 @@ export default function Waitlist() {
         </span>
 
         <motion.h2
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="font-display mt-6 text-4xl md:text-6xl lg:text-7xl font-light tracking-tighter text-white"
@@ -110,6 +110,7 @@ export default function Waitlist() {
           </motion.div>
         ) : (
           <form
+            method="post"
             onSubmit={submit}
             data-testid="waitlist-form"
             className="mt-10 mx-auto max-w-2xl rounded-2xl border border-white/10 bg-[#0a0a0e]/70 backdrop-blur-xl p-6 md:p-8 text-left"

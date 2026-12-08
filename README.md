@@ -17,11 +17,25 @@ Open http://127.0.0.1:4173. Changes in `src/components/friday/` and `src/index.c
 
 ```sh
 npm test
+npm run test:seo
 npm run build
 npm start
 ```
 
 The production server serves the built site and both waitlist endpoints. Set `PORT` and, if needed, `HOST` for your deployment. Set `WAITLIST_DB_PATH` to a file on a persistent volume for production. Only run multiple processes against a properly coordinated storage setup.
+
+## Search indexing
+
+The production build renders React to static HTML for the marketing homepage
+and guides, then hydrates those pages in the browser. Keep public routes and
+their metadata in `src/site-pages.mjs`. The same list generates the canonical
+URLs and `dist/sitemap.xml`. `dist/robots.txt` points to the public sitemap.
+Only canonical public marketing pages belong on that list, not external docs,
+login, app, admin, or API URLs.
+
+After a production deploy, confirm [sitemap.xml](https://fridaygate.com/sitemap.xml)
+returns the generated XML before submitting that URL in Search Console for
+`fridaygate.com`.
 
 ## Netlify deployment
 

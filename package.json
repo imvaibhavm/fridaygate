@@ -8,9 +8,10 @@
   },
   "scripts": {
     "dev": "node server/index.mjs --dev",
-    "build": "vite build",
+    "build": "node scripts/build-site.mjs",
     "start": "node server/index.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "test:seo": "npm run build && node --test scripts/verify-site.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "^11.1.12",

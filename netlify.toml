@@ -10,5 +10,5 @@
 
 [[redirects]]
   from = "/docs"
-  to = "https://fridaygate.mintlify.site/"
+  to = "https://fridaygate.mintlify.app/"
   status = 302

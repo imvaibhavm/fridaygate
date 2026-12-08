@@ -57,8 +57,8 @@ export default function Problem() {
             return (
               <motion.div
                 key={c.tag}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ y: 20 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 data-testid={`problem-card-${i}`}

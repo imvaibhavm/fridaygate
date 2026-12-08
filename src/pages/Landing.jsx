@@ -1,4 +1,3 @@
-import Nav from "@/components/friday/Nav";
 import Hero from "@/components/friday/Hero";
 import TrustStrip from "@/components/friday/TrustStrip";
 import Problem from "@/components/friday/Problem";
@@ -10,26 +9,23 @@ import AuditDashboard from "@/components/friday/AuditDashboard";
 import UseCases from "@/components/friday/UseCases";
 import BuiltToday from "@/components/friday/BuiltToday";
 import Waitlist from "@/components/friday/Waitlist";
-import Footer from "@/components/friday/Footer";
+import GuideLinks from "@/components/friday/GuideLinks";
 
 export default function Landing() {
   return (
-    <div data-testid="landing-page" className="relative min-h-screen bg-[#030305] text-white noise">
-      <Nav />
-      <main>
-        <Hero />
-        <TrustStrip />
-        <Problem />
-        <IntroFriday />
-        <Capabilities />
-        <Environments />
-        <Ecosystem />
-        <AuditDashboard />
-        <UseCases />
-        <BuiltToday />
-        <Waitlist />
-      </main>
-      <Footer />
+    <div data-testid="landing-page">
+      <Hero />
+      <TrustStrip />
+      <Problem />
+      <IntroFriday />
+      <Capabilities />
+      <GuideLinks />
+      <Environments />
+      <Ecosystem />
+      <AuditDashboard />
+      <UseCases />
+      <BuiltToday />
+      <Waitlist />
     </div>
   );
 }

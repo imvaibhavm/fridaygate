@@ -3,6 +3,7 @@ import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { openWaitlist, waitlistHandler } from './waitlist.mjs';
+import { docsUrl, pageForPath } from '../src/site-pages.mjs';
 
 const development = process.argv.includes('--dev');
 const port = Number(process.env.PORT ?? 4173);
@@ -18,6 +19,8 @@ const types = new Map([
   ['.svg', 'image/svg+xml'],
   ['.png', 'image/png'],
   ['.ico', 'image/x-icon'],
+  ['.txt', 'text/plain; charset=utf-8'],
+  ['.xml', 'application/xml; charset=utf-8'],
 ]);
 let vite;
 
@@ -25,11 +28,20 @@ const server = createServer(async (request, response) => {
   try {
     const pathname = new URL(request.url, 'http://localhost').pathname;
     if (pathname.startsWith('/api/')) return await api(request, response, pathname);
+    if (pathname === '/docs' || pathname === '/docs/') {
+      return response.writeHead(302, { Location: docsUrl }).end();
+    }
     if (vite) return vite.middlewares(request, response);
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return response.writeHead(405, { Allow: 'GET, HEAD' }).end();
     }
-    const file = pathname === '/' ? resolve(dist, 'index.html') : resolve(dist, '.' + decodeURIComponent(pathname));
+    const page = pageForPath(pathname);
+    if (page && pathname !== page.path) {
+      return response.writeHead(308, { Location: page.path }).end();
+    }
+    const file = page
+      ? resolve(dist, '.' + page.path, 'index.html')
+      : resolve(dist, '.' + decodeURIComponent(pathname));
     if (!file.startsWith(dist + sep)) return response.writeHead(404).end();
     const info = await stat(file).catch(() => null);
     if (!info?.isFile()) return response.writeHead(404).end('Not found.');
