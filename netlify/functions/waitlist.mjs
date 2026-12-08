@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { getDeployStore, getStore } from '@netlify/blobs';
 import { MAX_WAITLIST_BODY_BYTES, parseWaitlistSignup } from '../../server/waitlist-validation.mjs';
+import { forwardWaitlistSignup } from '../lib/waitlist-notification.mjs';
 
 function response(status, data, headers = {}) {
   return Response.json(data, {
@@ -34,7 +35,7 @@ async function readBoundedBody(request) {
   }
 }
 
-export function createWaitlistHandler(resolveStore) {
+export function createWaitlistHandler(resolveStore, notify) {
   return async (request, context) => {
     const { pathname } = new URL(request.url);
     try {
@@ -52,9 +53,22 @@ export function createWaitlistHandler(resolveStore) {
       const { signup, error } = parseWaitlistSignup(body);
       if (error) return response(400, { message: error });
 
-      const key = `signup/${createHash('sha256').update(signup.email).digest('hex')}`;
+      const id = createHash('sha256').update(signup.email).digest('hex');
       const store = resolveStore(context);
-      await store.setJSON(key, { ...signup, signedUpAt: new Date().toISOString() }, { onlyIfNew: true });
+      await store.setJSON(`signup/${id}`, { ...signup, signedUpAt: new Date().toISOString() }, { onlyIfNew: true });
+      if (notify && isPublishedProduction(context)) {
+        const receipt = `notification/${id}`;
+        // Reserve before forwarding so refreshes and concurrent submissions do not
+        // notify the owner repeatedly. Store a receipt without any contact fields.
+        if ((await store.setJSON(receipt, true, { onlyIfNew: true })).modified) {
+          try {
+            await notify(signup);
+          } catch {
+            await store.delete(receipt);
+            return response(502, { message: 'Your signup was saved, but the notification could not be sent. Please try again.' });
+          }
+        }
+      }
       return response(200, { count: await countSignups(store) });
     } catch {
       // Do not expose storage errors or log waitlist submissions.
@@ -63,8 +77,15 @@ export function createWaitlistHandler(resolveStore) {
   };
 }
 
-export default createWaitlistHandler((context) => context.deploy?.published && context.deploy.context === 'production'
-  ? getStore({ name: 'friday-waitlist', consistency: 'strong' })
-  : getDeployStore({ name: 'friday-waitlist-preview', consistency: 'strong' }));
+function isPublishedProduction(context) {
+  return context?.deploy?.published && context.deploy.context === 'production';
+}
+
+export default createWaitlistHandler(
+  (context) => isPublishedProduction(context)
+    ? getStore({ name: 'friday-waitlist', consistency: 'strong' })
+    : getDeployStore({ name: 'friday-waitlist-preview', consistency: 'strong' }),
+  forwardWaitlistSignup,
+);
 
 export const config = { path: ['/api/waitlist', '/api/waitlist/count'] };

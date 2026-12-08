@@ -49,3 +49,11 @@ test("key copy, examples and crawlable links are present without running JS", as
   assert.match(pii, /Masking and provider eligibility are separate/);
   assert.ok(!(await readdir(base)).some((entry) => entry.startsWith("entry-server")));
 });
+
+test("build includes the owner-notification form without indexing it or asking visitors to send email", async () => {
+  const form = await read("waitlist-notification.html");
+  assert.match(form, /name="fridaygate-waitlist"[^>]*data-netlify="true"[^>]*netlify-honeypot="bot-field"/);
+  assert.match(form, /name="robots" content="noindex"/);
+  assert.doesNotMatch(await read("sitemap.xml"), /waitlist-notification/);
+  assert.doesNotMatch(await getHtml("/"), /opens an email draft|press Send/);
+});
